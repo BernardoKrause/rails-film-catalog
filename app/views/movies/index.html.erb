@@ -1,0 +1,136 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="display-4">Movies</h1>
+    <%= link_to 'New Movie', new_movie_path, class: 'btn btn-primary' %>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <p class="text-muted mb-0">
+      <%= page_entries_info @movies %>
+    </p>
+  </div>
+
+  <div class="row">
+    <% @movies.each do |movie| %>
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+        <div class="card h-100 movie-card">
+
+          <div class="movie-poster-container">
+            <% if movie.poster.attached? %>
+              <%= image_tag movie.poster, class: 'card-img-top movie-poster', alt: movie.title %>
+            <% else %>
+              <div class="card-img-top movie-poster-placeholder d-flex align-items-center justify-content-center">
+                <div class="text-center">
+                  <i class="fas fa-film fa-3x text-muted mb-2"></i>
+                  <p class="text-muted small mb-0">No poster</p>
+                </div>
+              </div>
+            <% end %>
+          </div>
+
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title movie-title"><%= movie.title %></h5>
+            
+            <div class="movie-meta mb-2">
+              <span class="badge bg-primary me-1"><%= movie.release_year %></span>
+              <span class="text-muted"><%= movie.duration %> min</span>
+            </div>
+
+            <p class="card-text movie-synopsis flex-grow-1">
+              <%= truncate(movie.synopsis, length: 120) %>
+            </p>
+
+            <div class="movie-director mb-2">
+              <small class="text-muted">Directed by <%= movie.director %></small>
+            </div>
+
+            <div class="btn-group w-100" role="group">
+              <%= link_to 'Show', movie, class: 'btn btn-outline-info btn-sm flex-fill' %>
+              <%= link_to 'Edit', edit_movie_path(movie), class: 'btn btn-outline-warning btn-sm flex-fill' %>
+              <%= button_to 'Delete', movie, 
+                  method: :delete, 
+                  data: { confirm: 'Are you sure you want to delete this movie?' }, 
+                  class: 'btn btn-outline-danger btn-sm flex-fill',
+                  form: { class: 'd-inline flex-fill' } %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="d-flex justify-content-center mt-4">
+    <%= will_paginate @movies %>
+  </div>
+</div>
+
+<style>
+  .movie-card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .movie-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+
+  .movie-poster {
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .movie-poster-placeholder {
+    height: 300px;
+    background-color: #f8f9fa;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .movie-poster-container {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .movie-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: #333;
+  }
+
+  .movie-synopsis {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.4;
+  }
+
+  .movie-meta {
+    font-size: 0.85rem;
+  }
+
+  .btn-group .btn {
+    border-radius: 4px;
+    margin: 0 2px;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .movie-poster,
+    .movie-poster-placeholder {
+      height: 250px;
+    }
+    
+    .col-sm-6 {
+      margin-bottom: 1rem;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .movie-poster,
+    .movie-poster-placeholder {
+      height: 200px;
+    }
+  }
+</style>
