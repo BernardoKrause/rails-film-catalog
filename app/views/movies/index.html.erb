@@ -1,7 +1,11 @@
 <div class="container mt-4">
   <div class="d-flex justify-content-between align-items-center mb-4">
     <h1 class="display-4">Movies</h1>
-    <%= link_to 'New Movie', new_movie_path, class: 'btn btn-primary' %>
+    <div class="btn-group" role="group" aria-label="User Actions">
+      <% if user_signed_in? %>
+        <%= link_to 'New Movie', new_movie_path, class: 'btn btn-primary' %>
+      <% end %>
+    </div>
   </div>
 
   <div class="d-flex justify-content-between align-items-center mb-3">

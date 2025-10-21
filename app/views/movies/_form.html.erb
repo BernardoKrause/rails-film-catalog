@@ -1,51 +1,80 @@
-<%= form_with(model: movie, local: true) do |form| %>
-  <% if movie.errors.any? %>
-    <div id="error_explanation">
-      <h2><%= pluralize(movie.errors.count, "error") %> prohibited this movie from being saved:</h2>
-      <ul>
-        <% movie.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
+<%= form_with(model: movie, local: true, html: { class: 'needs-validation', novalidate: true }) do |form| %>
+  <div class="row">
+    <div class="col-md-8">
+      <div class="card mb-4">
+        <div class="card-header">
+          <h5 class="card-title mb-0">Movie Information</h5>
+        </div>
+        <div class="card-body">
+          <div class="form-group">
+            <%= form.label :title, class: 'form-label' %>
+            <%= form.text_field :title, class: 'form-control', placeholder: 'Enter movie title' %>
+          </div>
+
+          <div class="form-group">
+            <%= form.label :synopsis, class: 'form-label' %>
+            <%= form.text_area :synopsis, class: 'form-control', rows: 5, placeholder: 'Enter movie synopsis' %>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <%= form.label :release_year, class: 'form-label' %>
+                <%= form.number_field :release_year, class: 'form-control', placeholder: 'e.g., 2024' %>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <%= form.label :duration, class: 'form-label' %>
+                <div class="input-group">
+                  <%= form.number_field :duration, class: 'form-control', placeholder: 'Duration in minutes' %>
+                  <span class="input-group-text">minutes</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <%= form.label :director, class: 'form-label' %>
+            <%= form.text_field :director, class: 'form-control', placeholder: 'Enter director name' %>
+          </div>
+        </div>
+      </div>
     </div>
-  <% end %>
 
-  <div class="field form-group">
-    <%= form.label :title %>
-    <%= form.text_field :title, class: 'form-control' %>
+    <div class="col-md-4">
+      <div class="card mb-4">
+        <div class="card-header">
+          <h5 class="card-title mb-0">Poster</h5>
+        </div>
+        <div class="card-body">
+          <div class="form-group">
+            <%= form.label :poster, class: 'form-label' %>
+            <%= form.file_field :poster, class: 'form-control', accept: 'image/jpeg,image/png' %>
+            <small class="form-text text-muted">
+              Accepted formats: JPEG, JPG, PNG. Max size: 1MB
+            </small>
+            
+            <% if movie.poster.attached? %>
+              <div class="mt-2">
+                <small class="form-text text-success">
+                  <strong>Current poster:</strong> <%= movie.poster.filename %>
+                </small>
+                <div class="mt-1">
+                  <%= image_tag movie.poster, class: 'img-thumbnail', style: 'max-height: 100px;' %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <div class="field form-group">
-    <%= form.label :synopsis %>
-    <%= form.text_area :synopsis, class: 'form-control', rows: 4 %>
-  </div>
-
-  <div class="field form-group">
-    <%= form.label :release_year %>
-    <%= form.number_field :release_year, class: 'form-control' %>
-  </div>
-
-  <div class="field form-group">
-    <%= form.label :duration %>
-    <%= form.number_field :duration, class: 'form-control' %>
-  </div>
-
-  <div class="field form-group">
-    <%= form.label :director %>
-    <%= form.text_field :director, class: 'form-control' %>
-  </div>
-
-  <div class="field form-group">
-    <%= form.label :poster %>
-    <%= form.file_field :poster, class: 'form-control-file', accept: 'image/jpeg,image/png' %>
-    <% if movie.poster.attached? %>
-      <small class="form-text text-muted">
-        Current poster: <%= movie.poster.filename %>
-      </small>
-    <% end %>
-  </div>
-
-  <div class="actions">
-    <%= form.submit class: 'btn btn-primary' %>
+  <div class="form-actions mt-4">
+    <div class="d-flex gap-4 align-items-center">
+      <%= link_to 'Cancel', movies_path, class: 'btn btn-outline-secondary btn-lg' %>
+      <%= form.submit class: 'btn btn-primary btn-lg px-4' %>
+    </div>
   </div>
 <% end %>
