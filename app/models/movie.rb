@@ -8,10 +8,14 @@ class Movie < ApplicationRecord
   }
   validates :duration, presence: true, numericality: { only_integer: true, greater_than: 0 }
   validates :director, presence: true
+  
+  validate :poster_format
 
   has_one_attached :poster
 
-  validate :poster_format
+  has_many :comments, dependent: :destroy
+  
+  belongs_to :user
 
   private
     def poster_format
