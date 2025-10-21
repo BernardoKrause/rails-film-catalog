@@ -1,0 +1,10 @@
+{
+  "name": "film-catalog",
+  "private": true,
+  "dependencies": {
+    "bootstrap": "^5.3.0"
+  },
+  "scripts": {
+    "build:css": "echo 'No CSS build needed'"
+  }
+}

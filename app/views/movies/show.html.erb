@@ -1,0 +1,36 @@
+<div class="container mt-4">
+  <p id="notice"><%= notice %></p>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-3">
+          <% if @movie.poster.attached? %>
+            <%= image_tag @movie.poster, class: 'img-fluid rounded', style: 'max-height: 400px; object-fit: cover;' %>
+          <% else %>
+            <div class="bg-light d-flex align-items-center justify-content-center rounded" style="height: 400px;">
+              <span class="text-muted">No poster available</span>
+            </div>
+          <% end %>
+        </div>
+        <div class="col-md-9">
+          <h1 class="card-title"><%= @movie.title %></h1>
+          <p class="text-muted">Directed by <strong><%= @movie.director %></strong></p>
+          
+          <div class="mb-3">
+            <span class="badge badge-primary"><%= @movie.release_year %></span>
+            <span class="badge badge-secondary"><%= @movie.duration %> minutes</span>
+          </div>
+
+          <h5>Synopsis</h5>
+          <p class="card-text"><%= @movie.synopsis %></p>
+
+          <div class="mt-4">
+            <%= link_to 'Edit', edit_movie_path(@movie), class: 'btn btn-warning' %>
+            <%= link_to 'Back', movies_path, class: 'btn btn-secondary' %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

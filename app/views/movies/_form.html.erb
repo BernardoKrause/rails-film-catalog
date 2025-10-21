@@ -1,0 +1,51 @@
+<%= form_with(model: movie, local: true) do |form| %>
+  <% if movie.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(movie.errors.count, "error") %> prohibited this movie from being saved:</h2>
+      <ul>
+        <% movie.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field form-group">
+    <%= form.label :title %>
+    <%= form.text_field :title, class: 'form-control' %>
+  </div>
+
+  <div class="field form-group">
+    <%= form.label :synopsis %>
+    <%= form.text_area :synopsis, class: 'form-control', rows: 4 %>
+  </div>
+
+  <div class="field form-group">
+    <%= form.label :release_year %>
+    <%= form.number_field :release_year, class: 'form-control' %>
+  </div>
+
+  <div class="field form-group">
+    <%= form.label :duration %>
+    <%= form.number_field :duration, class: 'form-control' %>
+  </div>
+
+  <div class="field form-group">
+    <%= form.label :director %>
+    <%= form.text_field :director, class: 'form-control' %>
+  </div>
+
+  <div class="field form-group">
+    <%= form.label :poster %>
+    <%= form.file_field :poster, class: 'form-control-file', accept: 'image/jpeg,image/png' %>
+    <% if movie.poster.attached? %>
+      <small class="form-text text-muted">
+        Current poster: <%= movie.poster.filename %>
+      </small>
+    <% end %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit class: 'btn btn-primary' %>
+  </div>
+<% end %>
