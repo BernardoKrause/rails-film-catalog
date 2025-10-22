@@ -1,21 +1,36 @@
 require 'test_helper'
 
 class MoviesControllerTest < ActionDispatch::IntegrationTest
+  include Warden::Test::Helpers
+  
   setup do
+    @user = User.create!(
+      email: "test@email.com",
+      password: "password",
+      password_confirmation: "password"
+    )
+
     @movie = Movie.create!(
       title: "Inception2",
       synopsis: "A thief who steals corporate secrets through dream-sharing technology.",
       release_year: 2010,
       duration: 148,
-      director: "Christopher Nolan"
+      director: "Christopher Nolan",
+      user: @user
     )
+    
     @movie_params = {
       title: 'The Matrix2',
       synopsis: 'A computer hacker learns from mysterious rebels about the true nature of his reality.',
       release_year: 1999,
       duration: 136,
-      director: 'The Wachowskis'
+      director: 'The Wachowskis',
+      user: @user
     }
+  end
+
+  teardown do
+    Warden.test_reset!  
   end
 
   test "should paginate movies with 6 per page" do
@@ -28,12 +43,10 @@ class MoviesControllerTest < ActionDispatch::IntegrationTest
     assert_select '.pagination'  
   end
 
-  # DESTROY TESTS
   test "should destroy movie" do
-    movie_to_destroy = Movie.create!(@movie_params)
-    
+    login_as @user 
     assert_difference('Movie.count', -1) do
-      delete movie_url(movie_to_destroy)
+      delete movie_url(@movie)
     end
 
     assert_redirected_to movies_url
