@@ -29,13 +29,6 @@ class MovieTest < ActiveSupport::TestCase
     assert_includes @movie.errors[:director], "can't be blank"
   end
 
-  test "should have unique title" do
-    duplicate_movie = @movie.dup
-    @movie.save
-    assert_not duplicate_movie.valid?
-    assert_includes duplicate_movie.errors[:title], "has already been taken"
-  end
-
   test "should truncate synopsis" do
     truncated = @movie.truncate_synopsis(10) if @movie.respond_to?(:truncate_synopsis)
   end

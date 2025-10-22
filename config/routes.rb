@@ -12,5 +12,9 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
-  resources :movies
+  resources :movies do
+    resources :comments, only: [:create, :edit, :update, :destroy]
+  end
+
+  root "movies#index"
 end

@@ -1,5 +1,5 @@
 class Movie < ApplicationRecord
-  validates :title, presence: true, uniqueness: true
+  validates :title, presence: true
   validates :synopsis, presence: true
   validates :release_year, presence: true, numericality: { 
     only_integer: true, 

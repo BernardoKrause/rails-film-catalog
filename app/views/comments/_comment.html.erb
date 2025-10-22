@@ -1,0 +1,92 @@
+<div class="media mb-4" id="comment-<%= comment.id %>">
+  <div class="media-body">
+    <div class="d-flex justify-content-between align-items-center">
+      <h6 class="mt-0 mb-1">
+        <strong><%= comment.commenter_name %></strong>
+        <% if comment.anonymous? %>
+          <span class="badge bg-secondary ms-1">Anonymous</span>
+        <% end %>
+      </h6>
+      <small class="text-muted"><%= time_ago_in_words(comment.created_at) %> ago</small>
+    </div>
+    
+    <!-- Display Mode -->
+    <div id="comment-content-<%= comment.id %>">
+      <div class="d-flex justify-content-between align-items-end">
+        <p class="mb-0 flex-grow-1"><%= comment.content %></p>
+        
+        <% if (comment.editable_by?(current_user) || comment.user == current_user) && !comment.anonymous? %>
+          <div class="ms-3">
+            <div class="btn-group" role="group">
+              <% if comment.editable_by?(current_user) %>
+                <button class="btn btn-sm btn-outline-primary" 
+                        onclick="editComment(<%= comment.id %>)">
+                  Edit
+                </button>
+              <% end %>
+              
+              <%= button_to 'Delete', movie_comment_path(comment.movie, comment), 
+                            method: :delete, 
+                            form: { class: 'd-inline' },
+                            data: { confirm: 'Are you sure?' },
+                            class: 'btn btn-sm btn-outline-danger' %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    
+    <!-- Edit Mode (Hidden by default) -->
+    <div id="comment-edit-<%= comment.id %>" style="display: none;">
+      <%= form_with(model: [comment.movie, comment], 
+                    html: { id: "edit-comment-form-#{comment.id}", class: "mt-2" },
+                    data: { remote: true }) do |form| %>
+        <div class="mb-2">
+          <%= form.text_area :content, 
+                            class: "form-control", 
+                            rows: 3,
+                            value: comment.content %>
+        </div>
+        <div class="d-flex justify-content-end gap-2">
+          <%= form.submit "Update", class: "btn btn-sm btn-success" %>
+          <button type="button" class="btn btn-sm btn-secondary" 
+                  onclick="cancelEdit(<%= comment.id %>)">
+            Cancel
+          </button>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<script>
+  function editComment(commentId) {
+    document.getElementById(`comment-content-${commentId}`).style.display = 'none';
+    document.getElementById(`comment-edit-${commentId}`).style.display = 'block';
+  }
+
+  function cancelEdit(commentId) {
+    document.getElementById(`comment-content-${commentId}`).style.display = 'block';
+    document.getElementById(`comment-edit-${commentId}`).style.display = 'none';
+  }
+
+  document.addEventListener('ajax:success', function(event) {
+    const [data, status, xhr] = event.detail;
+    const comment = data.comment;
+    
+    if (comment && comment.id) {
+      const contentElement = document.getElementById(`comment-content-${comment.id}`).querySelector('p');
+      if (contentElement) {
+        contentElement.textContent = comment.content;
+      }
+      
+      cancelEdit(comment.id);
+      
+      console.log('Comment updated successfully');
+    }
+  });
+
+  document.addEventListener('ajax:error', function(event) {
+    alert('Error updating comment. Please try again.');
+  });
+</script>
