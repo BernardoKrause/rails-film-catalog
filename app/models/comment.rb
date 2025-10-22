@@ -17,7 +17,7 @@ class Comment < ApplicationRecord
       name.presence
 
     else
-      user&.email
+      user&.name
     end
   end
 
