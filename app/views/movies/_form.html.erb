@@ -1,4 +1,17 @@
 <%= form_with(model: movie, local: true, html: { class: 'needs-validation', novalidate: true }) do |form| %>
+  
+  <% if movie.errors.any? %>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <h4 class="alert-heading"><%= pluralize(movie.errors.count, "errors") %> prohibited this movie from being saved: </h4>
+      <ul class="mb-0">
+        <% movie.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% end %>
+  
   <div class="row">
     <div class="col-md-8">
       <div class="card mb-4">
@@ -65,6 +78,29 @@
                 </div>
               </div>
             <% end %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories Multi-Select Card -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <h5 class="card-title mb-0">Categories</h5>
+        </div>
+        <div class="card-body">
+          <div class="form-group">
+            <%= form.label :category_ids, 'Select Categories', class: 'form-label' %>
+            <div class="categories-checkboxes">
+              <% Category.all.each do |category| %>
+                <div class="form-check">
+                  <%= form.check_box :category_ids, 
+                        { multiple: true, class: 'form-check-input', id: "category_#{category.id}" }, 
+                        category.id, 
+                        nil %>
+                  <%= form.label "category_ids_#{category.id}", category.name, class: 'form-check-label' %>
+                </div>
+              <% end %>
+            </div>
           </div>
         </div>
       </div>

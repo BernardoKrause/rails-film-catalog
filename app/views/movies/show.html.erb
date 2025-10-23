@@ -20,6 +20,8 @@
             <span class="badge badge-secondary"><%= @movie.duration %> minutes</span>
           </div>
 
+          <%= render partial: 'movies/categories', locals: { categories: @movie.categories } %>
+
           <h5>Synopsis</h5>
           <p class="card-text"><%= @movie.synopsis %></p>
 
@@ -36,7 +38,6 @@
       <h5 class="mb-0">Comments</h5>
     </div>
     <div class="card-body">
-      <!-- Comment Form -->
       <%= form_with(model: [@movie, @movie.comments.build], local: true) do |form| %>
         <div class="form-group">
           <%= form.label :content, 'Your Comment' %>
@@ -60,7 +61,6 @@
 
       <hr>
 
-      <!-- Comments List -->
       <% if @movie.comments.any? %>
         <% @movie.comments.order(created_at: :desc).each do |comment| %>
           <%= render partial: 'comments/comment', locals: { comment: comment } %>

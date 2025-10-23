@@ -40,6 +40,8 @@
               <span class="text-muted"><%= movie.duration %> min</span>
             </div>
 
+            <%= render partial: 'movies/categories', locals: { categories: movie.categories } %>
+
             <p class="card-text movie-synopsis flex-grow-1">
               <%= truncate(movie.synopsis, length: 120) %>
             </p>

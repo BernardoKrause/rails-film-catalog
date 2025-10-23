@@ -1,0 +1,9 @@
+<% if categories.any? %>
+  <div class="movie-categories mb-2">
+    <% categories.each do |category| %>
+      <span class="badge rounded-pill bg-info text-dark me-1 mb-1">
+        <%= category.name %>
+      </span>
+    <% end %>
+  </div>
+<% end %>
