@@ -44,7 +44,7 @@
         </div>
 
         <% if user_signed_in? %>
-          <small class="form-text text-muted">You are commenting as: <strong><%= current_user.email %></strong></small>
+          <small class="form-text text-muted">You are commenting as: <strong><%= current_user.name %></strong></small>
         <% else %>
           <div class="form-group">
             <%= form.label :name, 'Your Name (required for anonymous comments)' %>
