@@ -12,7 +12,7 @@ puts "Creating categories..."
 
 categories = [
   "Action",
-  "Comedy", 
+  "Comedy",
   "Drama",
   "Thriller",
   "Horror",

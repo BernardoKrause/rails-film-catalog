@@ -1,18 +1,18 @@
-require 'test_helper'
+require "test_helper"
 
 class MovieTest < ActiveSupport::TestCase
   def setup
     @movie = Movie.new(
-      title: 'Test Movie',
-      synopsis: 'Test synopsis',
+      title: "Test Movie",
+      synopsis: "Test synopsis",
       release_year: 2020,
       duration: 120,
-      director: 'Test Director'
+      director: "Test Director"
     )
   end
 
   test "should require title" do
-    @movie.title = ''
+    @movie.title = ""
     assert_not @movie.valid?
     assert_includes @movie.errors[:title], "can't be blank"
   end
@@ -24,7 +24,7 @@ class MovieTest < ActiveSupport::TestCase
   end
 
   test "should require director" do
-    @movie.director = ''
+    @movie.director = ""
     assert_not @movie.valid?
     assert_includes @movie.errors[:director], "can't be blank"
   end
