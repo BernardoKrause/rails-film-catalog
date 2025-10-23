@@ -14,8 +14,12 @@ class Movie < ApplicationRecord
   has_one_attached :poster
 
   has_many :comments, dependent: :destroy
+  has_many :movie_categories, dependent: :destroy
+  has_many :categories, through: :movie_categories
   
   belongs_to :user
+
+  accepts_nested_attributes_for :movie_categories, allow_destroy: true
 
   private
     def poster_format
