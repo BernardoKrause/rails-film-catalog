@@ -22,7 +22,7 @@ class Comment < ApplicationRecord
   end
 
   def editable_by?(current_user)
-    return false unless current_user 
+    return false unless current_user
     movie.user == current_user
   end
 end
