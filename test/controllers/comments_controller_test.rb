@@ -5,12 +5,14 @@ class CommentsControllerTest < ActionDispatch::IntegrationTest
 
   def setup
     @user = User.create!(
+      name: "Test User",
       email: "user1@example.com",
       password: "password123",
       password_confirmation: "password123"
     )
 
     @other_user = User.create!(
+      name: "Other User",
       email: "user2@example.com",
       password: "password123",
       password_confirmation: "password123"

@@ -5,6 +5,7 @@ class MoviesControllerTest < ActionDispatch::IntegrationTest
 
   setup do
     @user = User.create!(
+      name: "Test User",
       email: "test@email.com",
       password: "password",
       password_confirmation: "password"
@@ -14,7 +15,7 @@ class MoviesControllerTest < ActionDispatch::IntegrationTest
       synopsis: "A thief who steals corporate secrets through dream-sharing technology.",
       release_year: 2010,
       duration: 148,
-      director: "Christopher Nolan",
+      director: "Director A",
       user: @user
     )
     @movie_params = {
@@ -25,6 +26,8 @@ class MoviesControllerTest < ActionDispatch::IntegrationTest
       director: "The Wachowskis",
       user: @user
     }
+    @category1 = Category.create!(name: "Sci-Fi")
+    @movie.categories << @category1
   end
 
   teardown do
@@ -46,5 +49,61 @@ class MoviesControllerTest < ActionDispatch::IntegrationTest
     end
     assert_redirected_to movies_url
     assert_equal "Movie was successfully destroyed.", flash[:notice]
+  end
+
+  test "should filter by category" do
+    get movies_url, params: { category_id: @category1.id }
+    assert_response :success
+    assert_select ".movie-title", text: "Inception2"
+    refute_select ".movie-title", text: "Comedy Movie 2022"
+  end
+
+  test "should filter by release year" do
+    get movies_url, params: { release_year: 2010 }
+    assert_response :success
+    assert_select ".movie-title", text: "Inception2"
+    refute_select ".movie-title", text: "Comedy Movie 2022"
+  end
+
+  test "should filter by director" do
+    get movies_url, params: { director: "Director A" }
+    assert_response :success
+    assert_select ".movie-title", text: "Inception2"
+    refute_select ".movie-title", text: "Comedy Movie 2022"
+  end
+
+  test "should filter by category and year" do
+    get movies_url, params: { category_id: @category1.id, release_year: 2010 }
+    assert_response :success
+    assert_select ".movie-title", text: "Inception2"
+    refute_select ".movie-title", text: "Comedy Movie 2022"
+  end
+
+  test "should filter by category and director" do
+    get movies_url, params: { category_id: @category1.id, director: "Director A" }
+    assert_response :success
+    assert_select ".movie-title", text: "Inception2"
+    refute_select ".movie-title", text: "Comedy Movie 2022"
+  end
+
+  test "should filter by all criteria" do
+    get movies_url, params: { 
+      category_id: @category1.id, 
+      release_year: 2010, 
+      director: "Director A" 
+    }
+    assert_response :success
+    assert_select ".movie-title", text: "Inception2"
+    refute_select ".movie-title", text: "Comedy Movie 2022"
+  end
+
+  test "should set instance variables for filters" do
+    get movies_url, params: { category_id: @category1.id, release_year: 2010 }
+    
+    assert_equal @category1.id, assigns(:selected_category).to_i
+    assert_equal 2010, assigns(:selected_year).to_i
+    assert_not_nil assigns(:categories)
+    assert_not_nil assigns(:years)
+    assert_not_nil assigns(:directors)
   end
 end
