@@ -10,13 +10,12 @@ class MoviesController < ApplicationController
     @selected_category = params[:category_id]
     @selected_year = params[:release_year]
     @selected_director = params[:director]
-    
+
     @movies = Movie.all
-    
+
     @movies = @movies.joins(:categories).where(categories: { id: @selected_category }) if @selected_category.present?
     @movies = @movies.where(release_year: @selected_year) if @selected_year.present?
     @movies = @movies.where(director: @selected_director) if @selected_director.present?
-    
 
     @movies = @movies.order(created_at: :desc).paginate(page: params[:page], per_page: 6)
   end
