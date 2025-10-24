@@ -87,10 +87,10 @@ class MoviesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should filter by all criteria" do
-    get movies_url, params: { 
-      category_id: @category1.id, 
-      release_year: 2010, 
-      director: "Director A" 
+    get movies_url, params: {
+      category_id: @category1.id,
+      release_year: 2010,
+      director: "Director A"
     }
     assert_response :success
     assert_select ".movie-title", text: "Inception2"
@@ -99,7 +99,7 @@ class MoviesControllerTest < ActionDispatch::IntegrationTest
 
   test "should set instance variables for filters" do
     get movies_url, params: { category_id: @category1.id, release_year: 2010 }
-    
+
     assert_equal @category1.id, assigns(:selected_category).to_i
     assert_equal 2010, assigns(:selected_year).to_i
     assert_not_nil assigns(:categories)
