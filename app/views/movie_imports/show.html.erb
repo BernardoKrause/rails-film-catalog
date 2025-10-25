@@ -1,0 +1,50 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title mb-0">Import Details</h2>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6">
+          <dl class="row">
+            <dt class="col-sm-4">File:</dt>
+            <dd class="col-sm-8"><%= @movie_import.file_name %></dd>
+
+            <dt class="col-sm-4">Status:</dt>
+            <dd class="col-sm-8">
+              <span class="badge bg-<%= status_badge_color(@movie_import.status) %>">
+                <%= @movie_import.status %>
+              </span>
+            </dd>
+
+            <dt class="col-sm-4">Progress:</dt>
+            <dd class="col-sm-8">
+              <% if @movie_import.total_rows > 0 %>
+                <%= @movie_import.processed_rows %> / <%= @movie_import.total_rows %>
+                (<%= ((@movie_import.processed_rows.to_f / @movie_import.total_rows) * 100).round %>%)
+              <% else %>
+                -
+              <% end %>
+            </dd>
+
+            <dt class="col-sm-4">Date:</dt>
+            <dd class="col-sm-8"><%= l(@movie_import.created_at, format: :long) %></dd>
+          </dl>
+        </div>
+
+        <% if @movie_import.error_message.present? %>
+          <div class="col-12">
+            <div class="alert alert-danger">
+              <h5>Error on Importing:</h5>
+              <p class="mb-0"><%= @movie_import.error_message %></p>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="mt-4">
+        <%= link_to 'Back', movie_imports_path, class: 'btn btn-secondary' %>
+      </div>
+    </div>
+  </div>
+</div>

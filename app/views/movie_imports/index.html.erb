@@ -1,0 +1,53 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Movies Imports</h1>
+    <%= link_to 'New Import', new_movie_import_path, class: 'btn btn-primary' %>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <% if @movie_imports.any? %>
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>File</th>
+                <th>Progress</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @movie_imports.each do |import| %>
+                <tr>
+                  <td>
+                    <span class="badge bg-<%= status_badge_color(import.status) %>">
+                      <%= import.status %>
+                    </span>
+                  </td>
+                  <td><%= import.file_name %></td>
+                  <td>
+                    <% if import.total_rows > 0 %>
+                      <%= import.processed_rows %> / <%= import.total_rows %>
+                      (<%= ((import.processed_rows.to_f / import.total_rows) * 100).round %>%)
+                    <% else %>
+                      -
+                    <% end %>
+                  </td>
+                  <td><%= l(import.created_at, format: :short) %></td>
+                  <td>
+                    <%= link_to 'Details', movie_import_path(import), class: 'btn btn-sm btn-outline-info' %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <p class="text-center text-muted">No imports founded.</p>
+      <% end %>
+    </div>
+  </div>
+  <%= link_to 'Back', movies_path, class: 'btn btn-secondary mt-2' %>
+</div>
