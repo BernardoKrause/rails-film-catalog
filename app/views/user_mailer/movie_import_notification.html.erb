@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+  </head>
+  <body>
+    <h1>Status da Importação de Filmes</h1>
+    
+    <p>Olá <%= @user.name %>,</p>
+    
+    <p><%= @message %></p>
+    
+    <div style="background: #f8f9fa; padding: 15px; border-radius: 5px;">
+      <h3>Detalhes da Importação:</h3>
+      <ul>
+        <li><strong>Status:</strong> <%= @movie_import.status %></li>
+        <li><strong>Total de linhas:</strong> <%= @movie_import.total_rows %></li>
+        <li><strong>Linhas processadas:</strong> <%= @movie_import.processed_rows %></li>
+        <% if @movie_import.error_message.present? %>
+          <li><strong>Erro:</strong> <%= @movie_import.error_message %></li>
+        <% end %>
+        <li><strong>Data:</strong> <%= @movie_import.created_at.strftime('%d/%m/%Y %H:%M') %></li>
+      </ul>
+    </div>
+    
+    <p>
+      Acesse o sistema para ver mais detalhes: <%= link_to 'Ver Importações', movie_imports_url %>
+    </p>
+  </body>
+</html>

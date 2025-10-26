@@ -26,6 +26,11 @@
               <i class="bi bi-box-arrow-right me-2"></i>Logout
             <% end %>
           </li>
+          <li>
+            <%= link_to movie_imports_path, class: 'dropdown-item' do %>
+              <i class="bi bi-upload me-2"></i>Movie Imports
+            <%end%>
+          </li>
         </ul>
       </div>
     <% else %>

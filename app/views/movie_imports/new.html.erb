@@ -1,0 +1,40 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title mb-0">Import Movies via CSV</h2>
+        </div>
+        <div class="card-body">
+          <%= form_with url: movie_imports_path, method: :post, local: true, multipart: true do |form| %>
+            <div class="mb-3">
+              <%= form.label :file, 'CSV FIle', class: 'form-label' %>
+              <%= form.file_field :file, accept: '.csv', class: 'form-control', required: true %>
+              <div class="form-text">
+                The CSV file should have the colunms: title, synopsis, release_year, duration, director, categories
+              </div>
+            </div>
+
+            <div class="card mb-4">
+              <div class="card-header">
+                <h5 class="mb-0">Format of CSV file</h5>
+              </div>
+              <div class="card-body">
+                <p>Example:</p>
+                <pre class="bg-light p-3 rounded">
+title,synopsis,release_year,duration,director,categories
+O Poderoso Chefão,"A história da família Corleone",1972,175,Francis Ford Coppola,"Drama,Crime"
+Pulp Fiction,"Histórias interligadas de criminosos",1994,154,Quentin Tarantino,"Crime,Drama"</pre>
+              </div>
+            </div>
+
+            <div class="d-flex gap-2">
+              <%= link_to 'Cancel', movie_imports_path, class: 'btn btn-secondary' %>
+              <%= form.submit 'Start Import', class: 'btn btn-primary', data: { disable_with: 'Sending...' } %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

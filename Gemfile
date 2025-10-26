@@ -31,6 +31,10 @@ gem "devise"
 
 gem "pry"
 
+gem "sidekiq"
+gem "redis"
+gem "sidekiq-failures"
+
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
 

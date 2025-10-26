@@ -17,4 +17,6 @@ Rails.application.routes.draw do
   end
 
   root "movies#index"
+  
+  resources :movie_imports, only: [:index, :show, :new, :create]
 end
